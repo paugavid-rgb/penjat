@@ -1,0 +1,110 @@
+import getpass
+import string
+
+def dibuig_penjat(vides):
+    print("")
+    if vides == 10:
+        print("")
+    elif vides == 9:
+        print("|")
+    elif vides == 8:
+        print("|")
+        print("|")
+    elif vides == 7:
+        print("|")
+        print("|")
+        print("|")
+    elif vides == 6:
+        print("|")
+        print("|")
+        print("|")
+        print("|")
+    elif vides == 5:
+        print("|")
+        print("|")
+        print("|")
+        print("|")
+        print("|")
+    elif vides == 4:
+        print("+---+")
+        print("|")
+        print("|")
+        print("|")
+        print("|")
+        print("|")
+    elif vides == 3:
+        print("+---+")
+        print("|   |")
+        print("|   0")
+        print("|")
+        print("|")
+        print("|")
+    elif vides == 2:
+        print("+---+")
+        print("|   |")
+        print("|   0")
+        print("|   |")
+        print("|")
+        print("|")
+    elif vides == 1:
+        print("+---+")
+        print("|   |")
+        print("|   0")
+        print("|  ||| ")
+        print("|")
+        print("|")
+    elif vides == 0:
+        print("+---+")
+        print("|   |")
+        print("|   0")
+        print("|  |||")
+        print("|  | | ")
+        print("|")
+        print ("game over")
+
+def escollir_lletra(paraula, lletres_d):
+    vides = 10
+    lletres_utilitzades = ""
+    winer = False
+    while vides > 0 and not winer:
+        lletra = input ("escolleig una lletra: ")
+        if lletra in string.ascii_lowercase:
+            if lletra not in lletres_utilitzades:
+                if lletra in paraula:
+                    lletres_utilitzades = lletres_utilitzades+ ", " + lletra
+                    p = 0
+                    for torns in paraula:
+                        if torns == lletra:
+                            lletres_d[p] = lletra
+                        p = p + 1
+                    print ("")
+                    print ("lletra descoberta")
+                    print("lletres ja provades:"+ lletres_utilitzades)
+                    dibuig_penjat(vides)
+                    print (lletres_d)
+                else:
+                    lletres_utilitzades = lletres_utilitzades+ ", " + lletra
+                    vides = vides - 1
+                    print("torna-ho a intentar")
+                    print("")
+                    print("lletres ja provades:"+ lletres_utilitzades)
+                    dibuig_penjat(vides)
+                    print (lletres_d)
+            else:
+                print("lletra ja utilitzada")
+        else:
+            print("caracter no disponible")
+            print("")
+        if "_" not in lletres_d:
+            winer = True
+    if winer:
+        print("Has Guanyat!")
+def start():
+    paraula = getpass.getpass("escolleix una paraula: ")
+    lletres_malament = ""
+    lletres_d = []
+    for comptador in paraula:
+        lletres_d = lletres_d + ["_"]
+    print (lletres_d)
+    escollir_lletra(paraula, lletres_d)
+start()
